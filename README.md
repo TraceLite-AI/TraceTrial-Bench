@@ -260,6 +260,11 @@ Please cite our paper on [arXiv](https://arxiv.org/abs/2610.32285):
 }
 ```
 
+## Related TraceLite AI Benchmarks
+
+- **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** — Counterfactual twin-environment benchmark (**117 tasks / 234 `base` vs. `target` cells**, `E1–E5` 5 layers / 31 mechanisms) evaluating reactive and proactive environment adaptation in software & terminal agents ([HF Dataset](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [Leaderboard](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [Harbor Hub](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)).
+- **[Awesome-Agentic-Environments](https://github.com/TraceLite-AI/Awesome-Agentic-Environments)** — Curated collection of papers, benchmarks, and frameworks on agentic environments for evaluation and post-training.
+
 ## Star History
 
 <p align="center">
