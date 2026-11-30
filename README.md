@@ -260,6 +260,13 @@ Please cite our paper on [arXiv](https://arxiv.org/abs/2610.32285):
 }
 ```
 
+## For Foundation-Model & Agent Harness Teams
+
+Want to benchmark your coding model or agent harness on **TraceTrial-Bench (Core-95)** and appear on the [official leaderboard](https://tracelite.ai/leaderboard.html)?
+- **Official Harness Audit**: We run full Core-95 execution-trace audits separating **Agent** vs. **Harness** reliability across all 7 dimensions (`C`, `E`, `G`, `L`, `O`, `T`, `V`) and share reproducible failure traces directly with engineering teams.
+- **Model × Harness Matrix**: Evaluate how your foundation model performs across standardized harnesses without harness bugs confounding your score.
+- **Contact**: [contact@tracelite.ai](mailto:contact@tracelite.ai)
+
 ## Related TraceLite AI Benchmarks
 
 - **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** — Counterfactual twin-environment benchmark (**117 tasks / 234 `base` vs. `target` cells**, `E1–E5` 5 layers / 31 mechanisms) evaluating reactive and proactive environment adaptation in software & terminal agents ([HF Dataset](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [Leaderboard](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [Harbor Hub](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)).
