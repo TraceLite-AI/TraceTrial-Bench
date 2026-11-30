@@ -259,6 +259,13 @@ DeepSeek Harness 镜像现在安装 dsh 0.2.2-rc.5，并使用其官方 `sdk` pr
 }
 ```
 
+## 面向基模与 Agent Harness 团队
+
+希望用 **TraceTrial-Bench（Core-95）** 评估您的基模或 Agent Harness 并登上[官方榜单](https://tracelite.ai/leaderboard.html)？
+- **官方 Harness 诊断审计**：提供覆盖 7 大维度（`C`/`E`/`G`/`L`/`O`/`T`/`V`）的全量轨迹取证，将**模型能力（Agent）**与**底座工程可靠性（Harness）**彻底解耦，并直接向研发团队提供可复现的失败轨迹切片。
+- **基模 × Harness 交叉评测**：消除底座 Bug 干扰，准确衡量基模在标准化 Harness 下的真实工程表现。
+- **联系我们**：[contact@tracelite.ai](mailto:contact@tracelite.ai)
+
 ## TraceLite AI 姐妹项目
 
 - **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** — 反事实孪生环境评测基准（**117 个任务 / 234 组 `base` vs. `target` 对照单元**，`E1–E5` 五层 31 种机制），系统评估软件与终端智能体的响应式与主动式环境适应能力（[HF 数据集](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [在线榜单](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [Harbor Hub](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)）。
