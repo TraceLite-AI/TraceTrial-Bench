@@ -259,6 +259,11 @@ DeepSeek Harness 镜像现在安装 dsh 0.2.2-rc.5，并使用其官方 `sdk` pr
 }
 ```
 
+## TraceLite AI 姐妹项目
+
+- **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** — 反事实孪生环境评测基准（**117 个任务 / 234 组 `base` vs. `target` 对照单元**，`E1–E5` 五层 31 种机制），系统评估软件与终端智能体的响应式与主动式环境适应能力（[HF 数据集](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [在线榜单](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [Harbor Hub](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)）。
+- **[Awesome-Agentic-Environments](https://github.com/TraceLite-AI/Awesome-Agentic-Environments)** — 面向 LLM Agent 评测与后训练的智能体环境论文、基准与框架精选列表。
+
 ## Star 数量趋势
 
 <p align="center">
