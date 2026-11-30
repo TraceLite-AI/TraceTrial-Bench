@@ -91,7 +91,17 @@ Per-model results and case studies are available in the [technical report](https
 
 ## Ecosystem impact
 
-Beyond scoring existing releases, TraceTrial-Bench's mechanism probes (`C`, `E`, `G`, `L`, `O`, `T`) are used to audit production open-source agent harnesses. To date, mechanism-guided testing has surfaced **17 real-world defects and runtime gaps** across **[OpenHands SDK](https://github.com/OpenHands/software-agent-sdk)**, **[OpenCode](https://github.com/anomalyco/opencode)** and **[Aider](https://github.com/Aider-AI/aider)**, backed by **14 upstream pull requests** and independent maintainer reproductions — including five issues codified into OpenHands's official `verify-sdk` and `verify-agent-server` regression suites ([`095af36`](https://github.com/OpenHands/software-agent-sdk/commit/095af36ad87aee6b375cc5e87ac18d57787fec62)).
+Beyond scoring existing releases, TraceTrial-Bench's mechanism probes (`C`, `E`, `G`, `L`, `O`, `T`, `V`) are actively used to audit production open-source agent harnesses and ship upstream fixes. To date, mechanism-guided testing has surfaced **30+ real-world harness defects and runtime gaps** across **7 major ecosystems**:
+
+| Ecosystem | Upstream impact & status |
+| :--- | :--- |
+| **[OpenClaw](https://github.com/openclaw/openclaw)** | **Merged** [PR #206864](https://github.com/openclaw/openclaw/pull/206864) (`5218d212a4`, P1 security tool-frame stripping); [PR #208637](https://github.com/openclaw/openclaw/pull/208637) (P1 CLI session recovery, triple-platinum ready for review); [PR #206868](https://github.com/openclaw/openclaw/pull/206868) (P0 OAuth diagnostics, double-platinum awaiting CI) |
+| **[Google Gemini CLI](https://github.com/google-gemini/gemini-cli)** | [PR #30521](https://github.com/google-gemini/gemini-cli/pull/30521) (`stream-json` non-zero shell exit code & error status reporting, CLA & review clean) |
+| **[OpenAI Codex](https://github.com/openai/codex)** | **7 triaged `bug` reports** with exact `main` source lines & Core-95 traces ([#64525](https://github.com/openai/codex/issues/64525), [#64530](https://github.com/openai/codex/issues/64530), [#64531](https://github.com/openai/codex/issues/64531), [#64533](https://github.com/openai/codex/issues/64533), [#64537](https://github.com/openai/codex/issues/64537), [#64538](https://github.com/openai/codex/issues/64538), [#64539](https://github.com/openai/codex/issues/64539)) |
+| **[NousResearch Hermes Agent](https://github.com/NousResearch/hermes-agent)** | 4 upstream fix PRs ([#158167](https://github.com/NousResearch/hermes-agent/pull/158167), [#158214](https://github.com/NousResearch/hermes-agent/pull/158214), [#158215](https://github.com/NousResearch/hermes-agent/pull/158215), [#158216](https://github.com/NousResearch/hermes-agent/pull/158216)) + official plugin catalog [PR #161482](https://github.com/NousResearch/hermes-agent/pull/161482) ([`hermes-tracetrial-audit`](https://github.com/TraceLite-AI/hermes-tracetrial-audit)) |
+| **[OpenHands SDK](https://github.com/OpenHands/software-agent-sdk)** | 10 upstream PRs + **5 issues codified** into OpenHands's official `verify-sdk` and `verify-agent-server` regression suites ([`095af36`](https://github.com/OpenHands/software-agent-sdk/commit/095af36ad87aee6b375cc5e87ac18d57787fec62)) |
+| **[OpenCode](https://github.com/anomalyco/opencode) & [Aider](https://github.com/Aider-AI/aider)** | 5 upstream PRs covering MCP `structuredContent`, sub-agent permissions, JSON run events, and non-interactive shell execution |
+| **Community Catalogs** | Listed in [`slavakurilyak/awesome-ai-agents`](https://github.com/slavakurilyak/awesome-ai-agents/issues/1000) (`#1075`) |
 
 ### Controlled harness interventions (same model, patched harness)
 
