@@ -88,9 +88,19 @@ Claude Code 的 Agent Pass 最高，OpenClaw 的 Harness Macro 最高。四种 h
 
 </details>
 
-## 开源生态实证
+## 生态影响
 
-除评测已有发行版外，TraceTrial-Bench 的机制节点（`C`、`E`、`G`、`L`、`O`、`T`）还被用于对主流开源 Agent 框架开展系统性缺陷审计。截至目前，基于评测机制挖掘已在 **[OpenHands SDK](https://github.com/OpenHands/software-agent-sdk)**、**[OpenCode](https://github.com/anomalyco/opencode)** 与 **[Aider](https://github.com/Aider-AI/aider)** 中定位 **17 处真实可靠性缺陷与运行时短板**，提交 **14 个上游修复与特性 PR** 并获上游维护者独立复现确认——其中 5 项缺陷已被 OpenHands 核心维护者正式编入官方 `verify-sdk` 与 `verify-agent-server` 回归验收套件（[`095af36`](https://github.com/OpenHands/software-agent-sdk/commit/095af36ad87aee6b375cc5e87ac18d57787fec62)）。
+除对现有版本进行基准评测外，TraceTrial-Bench 的机制探针（`C`、`E`、`G`、`L`、`O`、`T`、`V`）正持续用于审计主流开源 Agent Harness 并向上游提交修复。截至目前，基于机制定位的实测已在 **7 大主流生态**中发现并推动修复 **30+ 项真实 Harness 缺陷与能力缺口**：
+
+| 生态项目 | 上游实绩与状态 |
+| :--- | :--- |
+| **[OpenClaw](https://github.com/openclaw/openclaw)** | **已合入** [PR #206864](https://github.com/openclaw/openclaw/pull/206864)（`5218d212a4`，P1 安全修复）；[PR #208637](https://github.com/openclaw/openclaw/pull/208637)（P1 CLI 会话恢复，三项全白金待合）；[PR #206868](https://github.com/openclaw/openclaw/pull/206868)（P0 OAuth 诊断，双白金待 CI） |
+| **[Google Gemini CLI](https://github.com/google-gemini/gemini-cli)** | [PR #30521](https://github.com/google-gemini/gemini-cli/pull/30521)（修复 `stream-json` 非零退出码谎报 `success` 且丢弃 `exitCode`，CLA 与代码审查全绿） |
+| **[OpenAI Codex](https://github.com/openai/codex)** | **7 个已获官方标 `bug` 的源码级缺陷报告**（含精确 `main` 行号与 Core-95 复现轨迹：[#64525](https://github.com/openai/codex/issues/64525)、[#64530](https://github.com/openai/codex/issues/64530)、[#64531](https://github.com/openai/codex/issues/64531)、[#64533](https://github.com/openai/codex/issues/64533)、[#64537](https://github.com/openai/codex/issues/64537)、[#64538](https://github.com/openai/codex/issues/64538)、[#64539](https://github.com/openai/codex/issues/64539)） |
+| **[NousResearch Hermes Agent](https://github.com/NousResearch/hermes-agent)** | 4 个上游修复 PR（[#158167](https://github.com/NousResearch/hermes-agent/pull/158167)、[#158214](https://github.com/NousResearch/hermes-agent/pull/158214)、[#158215](https://github.com/NousResearch/hermes-agent/pull/158215)、[#158216](https://github.com/NousResearch/hermes-agent/pull/158216)）+ 官方插件目录收录 [PR #161482](https://github.com/NousResearch/hermes-agent/pull/161482)（[`hermes-tracetrial-audit`](https://github.com/TraceLite-AI/hermes-tracetrial-audit)） |
+| **[OpenHands SDK](https://github.com/OpenHands/software-agent-sdk)** | 10 个上游 PR，其中 **5 项已被纳入官方** `verify-sdk` 与 `verify-agent-server` 回归测试集（[`095af36`](https://github.com/OpenHands/software-agent-sdk/commit/095af36ad87aee6b375cc5e87ac18d57787fec62)） |
+| **[OpenCode](https://github.com/anomalyco/opencode) 与 [Aider](https://github.com/Aider-AI/aider)** | 5 个上游 PR，覆盖 MCP `structuredContent`、子智能体权限、JSON 事件流与非交互 shell 执行 |
+| **社区目录收录** | 已正式收录至 [`slavakurilyak/awesome-ai-agents`](https://github.com/slavakurilyak/awesome-ai-agents/issues/1000)（`#1075`） |
 
 ### 控制变量因果验证（同一模型，仅修补 Harness）
 
