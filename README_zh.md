@@ -259,6 +259,16 @@ DeepSeek Harness 镜像现在安装 dsh 0.2.2-rc.5，并使用其官方 `sdk` pr
 }
 ```
 
+### 支持本项目
+
+如果 TraceTrial-Bench 对你的工作有帮助，可以这样支持我们：
+
+- 在发表的成果中引用上面的论文。
+- 给本仓库点个 Star，或在 Hugging Face 上给[数据集](https://huggingface.co/datasets/TraceLite-AI/TraceTrial-Bench)点个赞，方便更多人找到它。
+- [提交社区运行结果](#提交社区运行结果)，让你的 Harness 和模型与论文结果并列展示。
+
+通过 AI 编程助手使用本仓库？[AGENTS.md](AGENTS.md) 里有给它的环境说明和注意事项。
+
 ## 面向基模与 Agent Harness 团队
 
 希望用 **TraceTrial-Bench（Core-95）** 评估您的基模或 Agent Harness 并登上[官方榜单](https://tracelite.ai/leaderboard.html)？

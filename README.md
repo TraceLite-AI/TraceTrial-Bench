@@ -260,6 +260,16 @@ Please cite our paper on [arXiv](https://arxiv.org/abs/2610.32285):
 }
 ```
 
+### Support the project
+
+If TraceTrial-Bench helped your work, the simplest ways to support it are:
+
+- Cite the paper above in anything you publish.
+- Star this repository, or like the [dataset](https://huggingface.co/datasets/TraceLite-AI/TraceTrial-Bench) on Hugging Face, so others can find it.
+- [Submit a community run](#submit-a-community-run) so your harness and model appear alongside the paper results.
+
+Working through an AI coding agent? [AGENTS.md](AGENTS.md) has setup notes and ground rules for it.
+
 ## For Foundation-Model & Agent Harness Teams
 
 Want to benchmark your coding model or agent harness on **TraceTrial-Bench (Core-95)** and appear on the [official leaderboard](https://tracelite.ai/leaderboard.html)?
