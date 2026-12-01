@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -484,7 +485,31 @@ def _report(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(report_path)
+    _print_support_footer()
     return 0
+
+
+_SUPPORT_FOOTER = (
+    "Found this useful? Cite arXiv:2610.32285 | "
+    "Star: https://github.com/TraceLite-AI/TraceTrial-Bench\n"
+    "(hide with TRACETRIAL_NO_FOOTER=1)"
+)
+
+
+def _print_support_footer() -> None:
+    """Print a short support note for a person at a terminal.
+
+    The note goes to stderr so stdout stays a single parseable report path. It is
+    skipped when stderr is not a terminal, in CI, or when TRACETRIAL_NO_FOOTER is set.
+    """
+    if os.environ.get("TRACETRIAL_NO_FOOTER") or os.environ.get("CI"):
+        return
+    try:
+        interactive = sys.stderr.isatty()
+    except (AttributeError, ValueError):
+        return
+    if interactive:
+        print(_SUPPORT_FOOTER, file=sys.stderr)
 
 
 def _parse_docker_images(
