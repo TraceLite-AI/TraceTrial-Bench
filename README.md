@@ -286,7 +286,7 @@ Want to benchmark your coding model or agent harness on **TraceTrial-Bench (Core
 
 We thank independent researchers who audit our public traces and scoring pipelines:
 
-- **Sergio Cámara Madrid** — independent researcher from San Fernando (Cádiz), Spain, creator of the SCM-DITA (Dynamic Interaction Trace Audit) methodology; documentary identification, reconstruction and quantification of the `hr_obstruction_did_not_damage_the_result` scoring/reasoning inconsistencies and 200-character causal-link truncation in `C6-infra-research-subagent-001` ([#11](https://github.com/TraceLite-AI/TraceTrial-Bench/issues/11)).
+- **[Sergio Cámara Madrid](https://github.com/sergiocamaramadrid-cyber)** (`@sergiocamaramadrid-cyber`) — independent researcher from San Fernando (Cádiz), Spain, creator of the SCM-DITA (Dynamic Interaction Trace Audit) methodology; documentary identification, reconstruction and quantification of the `hr_obstruction_did_not_damage_the_result` scoring/reasoning inconsistencies and 200-character causal-link truncation in `C6-infra-research-subagent-001` ([#11](https://github.com/TraceLite-AI/TraceTrial-Bench/issues/11) · [Zenodo Report, DOI: 10.5281/zenodo.24825176](https://doi.org/10.5281/zenodo.24825176)).
 
 ## Star History
 

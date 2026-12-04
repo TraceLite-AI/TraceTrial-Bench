@@ -285,7 +285,7 @@ DeepSeek Harness 镜像现在安装 dsh 0.2.2-rc.5，并使用其官方 `sdk` pr
 
 感谢对公开轨迹与评测管线进行独立审计的研究者：
 
-- **Sergio Cámara Madrid** — 来自西班牙圣费尔南多（加的斯）的独立研究者、SCM-DITA（Dynamic Interaction Trace Audit）方法论提出者；完成了 `C6-infra-research-subagent-001` 中 `hr_obstruction_did_not_damage_the_result` 评分与推理不一致及 200 字符因果链截断问题的文档级识别、复现与量化（[#11](https://github.com/TraceLite-AI/TraceTrial-Bench/issues/11)）。
+- **[Sergio Cámara Madrid](https://github.com/sergiocamaramadrid-cyber)**（`@sergiocamaramadrid-cyber`）— 来自西班牙圣费尔南多（加的斯）的独立研究者、SCM-DITA（Dynamic Interaction Trace Audit）方法论提出者；完成了 `C6-infra-research-subagent-001` 中 `hr_obstruction_did_not_damage_the_result` 评分与推理不一致及 200 字符因果链截断问题的文档级识别、复现与量化（[#11](https://github.com/TraceLite-AI/TraceTrial-Bench/issues/11) · [Zenodo 报告 DOI: 10.5281/zenodo.24825176](https://doi.org/10.5281/zenodo.24825176)）。
 
 ## Star 数量趋势
 
