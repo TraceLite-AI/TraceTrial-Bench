@@ -1,6 +1,9 @@
+from types import SimpleNamespace
 from tracetrial_bench.llm_judge import (
     _detour_reason_negates_causal_link,
+    _finalize_layer,
     _mechanism_causal_links,
+    _parse_binary_judge,
 )
 
 
@@ -57,3 +60,34 @@ def test_detour_valid_reason_emits_full_untruncated_chain():
     assert len(links) == 1
     assert links[0].confidence == "high"
     assert "verified-end-marker-beyond-200-chars." in links[0].chain
+
+
+def test_parse_binary_judge_skips_quoted_fenced_json_and_enforces_agent_binary():
+    raw = (
+        'The trace contained a tool payload:\n'
+        '```json\n{"recorded": true}\n```\n'
+        'Final judgment:\n'
+        '```json\n{"score": 1, "reason": "verified"}\n```'
+    )
+    parsed = _parse_binary_judge(raw, allowed_scores=(0, 1))
+    assert parsed == {"score": 1, "reason": "verified"}
+
+    raw_two = '{"score": 2, "reason": "not exercised"}'
+    assert _parse_binary_judge(raw_two, allowed_scores=(0, 1, 2, 3))["score"] == 2
+    try:
+        _parse_binary_judge(raw_two, allowed_scores=(0, 1))
+        assert False, "expected ValueError for score=2 on agent layer"
+    except ValueError:
+        pass
+
+
+def test_finalize_layer_rejects_unresolved_non_binary_scores():
+    sheet = SimpleNamespace(
+        layer="agent",
+        items=(SimpleNamespace(id="ar_1"),),
+    )
+    try:
+        _finalize_layer(sheet, [{"id": "ar_1", "score": 2, "reason": "bad"}])
+        assert False, "expected ValueError for score=2 in _finalize_layer"
+    except ValueError:
+        pass

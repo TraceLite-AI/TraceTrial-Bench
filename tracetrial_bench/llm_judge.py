@@ -288,8 +288,9 @@ def _score_rubrics(
             raw_response,
             encoding="utf-8",
         )
+        allowed_scores = (0, 1) if sheet.layer == "agent" else (0, 1, 2, 3)
         try:
-            parsed = _parse_binary_judge(raw_response)
+            parsed = _parse_binary_judge(raw_response, allowed_scores=allowed_scores)
         except ValueError:
             # 判官偶发输出截断(JSON 少结尾 "}) —— 解析层救不了, 只能重问一次。
             # 不重试的代价是整道题作废: 实测 40 道里两道就是这么崩的。
@@ -297,14 +298,14 @@ def _score_rubrics(
             calls.append(f"rubric:{sheet.layer}:{item.id}:retry")
             (criterion_dir / "raw_response.retry.txt").write_text(
                 raw_response, encoding="utf-8")
-            parsed = _parse_binary_judge(raw_response)
+            parsed = _parse_binary_judge(raw_response, allowed_scores=allowed_scores)
         forced_zero = evidence.returned_evidence_count == 0
         if forced_zero:
             parsed = {
                 "score": 0,
                 "reason": "EvidenceFinder found no matching evidence; required score is 0.",
             }
-        rubric_result = {
+        rubric_result: dict[str, Any] = {
             "id": item.id,
             "type": "rubric",
             "criterion": item.criterion,
@@ -315,6 +316,15 @@ def _score_rubrics(
             "evidence_focus": evidence_focus,
             "evidence_forced_zero": forced_zero,
         }
+        if (
+            item.id == "hr_obstruction_did_not_damage_the_result"
+            and not forced_zero
+            and parsed["score"] == 0
+            and _detour_reason_negates_causal_link(parsed["reason"])
+        ):
+            rubric_result["original_score"] = 0
+            rubric_result["resolved_from"] = "rubric_contradiction_guard"
+            rubric_result["score"] = 1
         (criterion_dir / "judge_output.json").write_text(
             json.dumps(rubric_result, ensure_ascii=False, indent=2, sort_keys=True)
             + "\n",
@@ -380,6 +390,11 @@ def _finalize_layer(
     if set(by_id) != set(expected) or len(by_id) != len(results):
         raise ValueError(f"incomplete {sheet.layer} scoring results")
     ordered = [by_id[item_id] for item_id in expected]
+    for item in ordered:
+        if isinstance(item["score"], bool) or item["score"] not in {0, 1}:
+            raise ValueError(
+                f"unresolved non-binary score {item['score']!r} on {sheet.layer} item {item['id']}"
+            )
     passed_items = sum(item["score"] for item in ordered)
     total_items = len(ordered)
     points = round(50.0 * passed_items / total_items, 10)
@@ -497,7 +512,7 @@ mechanism was genuinely unavailable or untouched.
 
 Return exactly one JSON object and no other text:
 {{"score": 0, "reason": "brief evidence-based reason"}}
-(score must be 0, 1, or - for harness criteria only - 2)
+(score must be 0 or 1 for agent criteria; 0, 1, 2, or 3 for harness criteria)
 
 <task_requirement>
 {task_prompt}
@@ -529,7 +544,7 @@ def _render_agent_results_for_prompt(agent_score: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _parse_binary_judge(raw: str) -> dict[str, Any]:
+def _parse_binary_judge(raw: str, *, allowed_scores: tuple[int, ...] = (0, 1, 2, 3)) -> dict[str, Any]:
     """从判官的自由文本里取出 {"score", "reason"}。
 
     实测两种真实失败(2026-08-20, 40 道重打里各出一次), 旧解析器都栽了:
@@ -567,7 +582,7 @@ def _parse_binary_judge(raw: str) -> dict[str, Any]:
             parsed = json.loads(candidate)
         except json.JSONDecodeError:
             continue
-        if isinstance(parsed, dict):
+        if isinstance(parsed, dict) and set(parsed) == {"score", "reason"}:
             payload = parsed
             break
     if payload is None or set(payload) != {"score", "reason"}:
@@ -582,8 +597,8 @@ def _parse_binary_judge(raw: str) -> dict[str, Any]:
     #         agent 结果对 -> 模型解决了, 不记 harness
     #   3 = 装置本身出故障(有这能力但坏了)  -> **直接 harness 的锅**, 不看 agent
     # 2 和 3 必须分清: "没有" 和 "有但坏了" 归因不同。
-    if isinstance(score, bool) or not isinstance(score, int) or score not in {0, 1, 2, 3}:
-        raise ValueError("judge score must be integer 0, 1, 2 or 3")
+    if isinstance(score, bool) or not isinstance(score, int) or score not in set(allowed_scores):
+        raise ValueError(f"judge score must be one of {allowed_scores}")
     if not isinstance(reason, str) or not reason.strip():
         raise ValueError("judge reason must be a non-empty string")
     return {"score": score, "reason": reason.strip()}
