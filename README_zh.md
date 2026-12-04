@@ -281,6 +281,12 @@ DeepSeek Harness 镜像现在安装 dsh 0.2.2-rc.5，并使用其官方 `sdk` pr
 - **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** — 反事实孪生环境评测基准（**117 个任务 / 234 组 `base` vs. `target` 对照单元**，`E1–E5` 五层 31 种机制），系统评估软件与终端智能体的响应式与主动式环境适应能力（[HF 数据集](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [在线榜单](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [Harbor Hub](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)）。
 - **[Awesome-Agentic-Environments](https://github.com/TraceLite-AI/Awesome-Agentic-Environments)** — 面向 LLM Agent 评测与后训练的智能体环境论文、基准与框架精选列表。
 
+## 致谢与外部审计贡献
+
+感谢对公开轨迹与评测管线进行独立审计的研究者：
+
+- **Sergio Cámara Madrid** — 来自西班牙圣费尔南多（加的斯）的独立研究者、SCM-DITA（Dynamic Interaction Trace Audit）方法论提出者；完成了 `C6-infra-research-subagent-001` 中 `hr_obstruction_did_not_damage_the_result` 评分与推理不一致及 200 字符因果链截断问题的文档级识别、复现与量化（[#11](https://github.com/TraceLite-AI/TraceTrial-Bench/issues/11)）。
+
 ## Star 数量趋势
 
 <p align="center">

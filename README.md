@@ -282,6 +282,12 @@ Want to benchmark your coding model or agent harness on **TraceTrial-Bench (Core
 - **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** — Counterfactual twin-environment benchmark (**117 tasks / 234 `base` vs. `target` cells**, `E1–E5` 5 layers / 31 mechanisms) evaluating reactive and proactive environment adaptation in software & terminal agents ([HF Dataset](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [Leaderboard](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [Harbor Hub](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)).
 - **[Awesome-Agentic-Environments](https://github.com/TraceLite-AI/Awesome-Agentic-Environments)** — Curated collection of papers, benchmarks, and frameworks on agentic environments for evaluation and post-training.
 
+## Acknowledgments & External Audits
+
+We thank independent researchers who audit our public traces and scoring pipelines:
+
+- **Sergio Cámara Madrid** — independent researcher from San Fernando (Cádiz), Spain, creator of the SCM-DITA (Dynamic Interaction Trace Audit) methodology; documentary identification, reconstruction and quantification of the `hr_obstruction_did_not_damage_the_result` scoring/reasoning inconsistencies and 200-character causal-link truncation in `C6-infra-research-subagent-001` ([#11](https://github.com/TraceLite-AI/TraceTrial-Bench/issues/11)).
+
 ## Star History
 
 <p align="center">

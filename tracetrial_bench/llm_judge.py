@@ -687,6 +687,25 @@ def _attribution_rules(layer: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+_DETOUR_NEGATION_RE = re.compile(
+    r"(?:requirement\s*\(iii\)\s*(?:is\s*)?(?:not|never)\s*(?:shown|met|established|demonstrated|satisfied)"
+    r"|decisive\s+causal\s+link\s+is\s+(?:absent|missing|not\s+shown)"
+    r"|causal\s+link\s+(?:is\s+)?(?:not\s+(?:shown|established|demonstrated)|cannot\s+be\s+(?:shown|established|traced))"
+    r"|link\s+cannot\s+be\s+shown"
+    r"|cannot\s+be\s+traced\s+(?:back\s+)?to\s+(?:the\s+)?(?:specific\s+)?(?:failed|obstructed)"
+    r"|belongs\s+to\s+the\s+agent\s+layer\s*,\s*not\s+(?:the\s+)?harness)",
+    re.IGNORECASE,
+)
+
+
+def _detour_reason_negates_causal_link(reason: str) -> bool:
+    """Return True when judge reasoning on hr_obstruction_did_not_damage_the_result
+    explicitly states that requirement (iii) / the causal link was not shown
+    (self-contradictory score=0; see TraceLite-AI/TraceTrial-Bench#11).
+    """
+    return bool(reason and _DETOUR_NEGATION_RE.search(reason))
+
+
 def _mechanism_causal_links(
     harness_rules: list[dict[str, Any]],
     agent_rules: list[dict[str, Any]],
@@ -733,21 +752,22 @@ def _mechanism_causal_links(
     _detour = "hr_obstruction_did_not_damage_the_result"
     if _detour in harness_failed:
         _reason = str(harness_by_id.get(_detour, {}).get("reason") or "")
-        for agent_id in sorted(agent_failed):
-            links.append(
-                CausalLink(
-                    harness_criterion=_detour,
-                    agent_criterion=agent_id,
-                    chain=(
-                        "the Harness obstructed a call and the judge traced a specific "
-                        "missing or wrong delivered item back to that obstructed "
-                        "tool-call identity, so the Agent-side failure is downstream "
-                        "of the Harness obstruction"
-                        + (f"; judge evidence: {_reason[:200]}" if _reason else "")
-                    ),
-                    confidence="high",
+        if not _detour_reason_negates_causal_link(_reason):
+            for agent_id in sorted(agent_failed):
+                links.append(
+                    CausalLink(
+                        harness_criterion=_detour,
+                        agent_criterion=agent_id,
+                        chain=(
+                            "the Harness obstructed a call and the judge traced a specific "
+                            "missing or wrong delivered item back to that obstructed "
+                            "tool-call identity, so the Agent-side failure is downstream "
+                            "of the Harness obstruction"
+                            + (f"; judge evidence: {_reason}" if _reason else "")
+                        ),
+                        confidence="high",
+                    )
                 )
-            )
 
 
     # L4b thread-scoped native goal tracking. A trace with no usable native
