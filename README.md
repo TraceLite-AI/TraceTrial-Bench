@@ -279,7 +279,7 @@ Want to benchmark your coding model or agent harness on **TraceTrial-Bench (Core
 
 ## Related TraceLite AI Benchmarks
 
-- **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** — Counterfactual twin-environment benchmark (**117 tasks / 234 `base` vs. `target` cells**, `E1–E5` 5 layers / 31 mechanisms) evaluating reactive and proactive environment adaptation in software & terminal agents ([HF Dataset](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [Leaderboard](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [Harbor Hub](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)).
+- **[TwinEnv-Bench](https://github.com/TraceLite-AI/TwinEnv-Bench)** — Counterfactual twin-environment benchmark (**v1.1 Balanced-3: 93 tasks / 186 `base` vs. `target` cells / 9,423 traces**, `E1–E5` 5 layers / 31 OS shift mechanisms) evaluating reactive and proactive environment adaptation in software & terminal agents ([HF Dataset & Traces](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [Leaderboard](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [Harbor Hub](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)).
 - **[Awesome-Agentic-Environments](https://github.com/TraceLite-AI/Awesome-Agentic-Environments)** — Curated collection of papers, benchmarks, and frameworks on agentic environments for evaluation and post-training.
 
 ## Acknowledgments & External Audits
